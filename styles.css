@@ -143,6 +143,12 @@ blockquote strong {
     transition: border-color 0.3s ease;
 }
 
+/* While a PNG loads, its own tiny preview shows blurred over black */
+.image img[src$=".png"] {
+    background: #000 center / cover no-repeat;
+    background-clip: padding-box;
+}
+
 /* Subtle border for SVGs in dark mode */
 [data-theme="dark"] .image img {
     border-color: rgba(255, 255, 255, 0.15);
