@@ -234,6 +234,13 @@ a:focus-visible {
     outline-offset: 2px;
 }
 
+/* Only for the Tab key. data-pointer is on from the first click or tap until Tab is pressed (see focus.js). */
+html[data-pointer] :focus-visible,
+html[data-pointer] :focus-visible *,
+html[data-pointer] :focus-visible::before {
+    outline: none !important;
+}
+
 /* Theme Toggle Button */
 .theme-toggle {
     position: fixed;
