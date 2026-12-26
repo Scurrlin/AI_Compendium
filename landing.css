@@ -52,6 +52,17 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Keyboard focus: a box in the text's own color, no bigger than the words, button, or field it marks. */
+:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.theme-toggle:focus-visible,
+.topic-card:focus-visible {
+    outline-offset: -2px;
+}
+
 /* ── Theme Toggle Button ─────────────────────────────────────── */
 .theme-toggle {
     position: fixed;

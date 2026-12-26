@@ -206,6 +206,34 @@ li {
     box-decoration-break: clone;
 }
 
+/* Keyboard focus: a box in the text's own color, no bigger than the words, button, or field it marks. */
+:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+a:focus-visible {
+    border-radius: 3px;
+}
+
+.theme-toggle:focus-visible {
+    outline-offset: -2px;
+}
+
+/* Padded for the pointer, so the box goes on the words inside */
+.nav-link:focus-visible {
+    outline: none;
+}
+
+.nav-link:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: 8px 0.6em;
+    border-radius: 3px;
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
 /* Theme Toggle Button */
 .theme-toggle {
     position: fixed;
@@ -344,6 +372,7 @@ footer a:not(.nav-link):not(.home-button):hover {
 }
 
 .nav-link {
+    position: relative;
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 16px;
     color: var(--text-primary);
